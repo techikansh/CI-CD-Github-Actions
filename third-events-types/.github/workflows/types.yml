@@ -1,0 +1,17 @@
+name: Types
+
+on:
+    pull_request:
+        types:
+            - opened
+            - edited
+    push:
+        
+    workflow_dispatch:
+
+jobs:
+    demo:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Demo
+              run: echo "Demo"

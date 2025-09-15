@@ -1,0 +1,27 @@
+name: Filter
+
+on:
+    pull_request:
+        types:
+            - opened
+            - edited
+        branches:
+            - main
+            - "dev-*" # dev-1, dev-2, dev-3
+            - "feat/**" # feat/1, feat/bla/2, feat/bla/bla/3
+    push:
+        branches:
+            - main
+            - "dev-*" # dev-1, dev-2, dev-3
+            - "feat/**" # feat/1, feat/bla/2, feat/bla/bla/3
+        paths-ignore:
+            - ".github/workflows/*" # Workflow won't trigger on changes to files in .github/workflows/ directory
+
+    workflow_dispatch:
+
+jobs:
+    demo:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Demo
+              run: echo "Demo"
